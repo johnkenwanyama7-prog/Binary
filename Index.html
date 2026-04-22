@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Binary Demo Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+    }
+    .container {
+      margin-top: 40px;
+      padding: 20px;
+    }
+    .card {
+      background: #1e2a38;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    button {
+      padding: 15px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .even { background: #28a745; color: white; }
+    .odd { background: #dc3545; color: white; }
+    h1 { margin-bottom: 10px; }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Binary Demo Pro</h1>
+
+  <div class="card">
+    <h2>Price: <span id="price">0</span></h2>
+    <h3>Balance: $<span id="balance">100</span></h3>
+    <h3 id="timer">Timer: 10</h3>
+
+    <button class="even" onclick="placeTrade('even')">EVEN</button>
+    <button class="odd" onclick="placeTrade('odd')">ODD</button>
+
+    <h2 id="result"></h2>
+  </div>
+</div>
+
+<script>
+let balance = 100;
+let running = false;
+
+function updatePrice() {
+  let num = Math.floor(Math.random() * 1000);
+  document.getElementById("price").innerText = num;
+}
+setInterval(updatePrice, 1000);
+
+function placeTrade(type) {
+  if (running) return;
+  running = true;
+
+  let countdown = 10;
+  document.getElementById("result").innerText = "";
+
+  let interval = setInterval(() => {
+    countdown--;
+    document.getElementById("timer").innerText = "Timer: " + countdown;
+
+    if (countdown <= 0) {
+      clearInterval(interval);
+
+      let price = document.getElementById("price").innerText;
+      let lastDigit = price % 10;
+
+      let win = (type === "even" && lastDigit % 2 === 0) ||
+                (type === "odd" && lastDigit % 2 !== 0);
+
+      if (win) {
+        balance += 10;
+        document.getElementById("result").innerText = "✅ You Win!";
+      } else {
+        balance -= 10;
+        document.getElementById("result").innerText = "❌ You Lose!";
+      }
+
+      document.getElementById("balance").innerText = balance;
+      document.getElementById("timer").innerText = "Timer: 10";
+      running = false;
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
